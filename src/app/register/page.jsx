@@ -1,9 +1,10 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { alumniApi } from '@/lib/api';
+import { alumniApi, institutionsApi } from '@/lib/api';
 import AlumniLink from '@/components/AlumniLink';
 
 const initialForm = {
+  institution: '',
   first_name: '',
   last_name: '',
   submitted_student_id: '',
@@ -25,6 +26,7 @@ function getErrorMessage(error) {
   const data = error.response?.data;
   if (typeof data?.message === 'string') return data.message;
   if (typeof data?.detail === 'string') return data.detail;
+  if (Array.isArray(data?.institution)) return data.institution[0];
   if (data && typeof data === 'object') {
     return Object.entries(data)
       .map(([field, messages]) =>
@@ -39,8 +41,21 @@ function getErrorMessage(error) {
 export default function Register() {
   const navigate = useNavigate();
   const [form, setForm] = useState(initialForm);
+  const [institutions, setInstitutions] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+
+  useEffect(() => {
+    let cancelled = false;
+    institutionsApi.list()
+      .then(({ data }) => {
+        if (!cancelled) setInstitutions(Array.isArray(data) ? data : []);
+      })
+      .catch(() => {
+        if (!cancelled) setInstitutions([]);
+      });
+    return () => { cancelled = true; };
+  }, []);
 
   const updateField = (field, value) => {
     setForm(current => ({ ...current, [field]: value }));
@@ -99,6 +114,23 @@ export default function Register() {
 
             <form className="portal-form" onSubmit={submitRegistration}>
               <div className="portal-form-grid">
+                <div>
+                  <label htmlFor="institution">Institution</label>
+                  <select
+                    id="institution"
+                    required
+                    value={form.institution}
+                    onChange={event => updateField('institution', event.target.value)}
+                  >
+                    <option value="">Select your institution</option>
+                    {institutions.map(inst => (
+                      <option key={inst.id} value={String(inst.id)}>{inst.name}</option>
+                    ))}
+                  </select>
+                  {institutions.length === 0 && (
+                    <small className="text-gray-600">Loading institutions… if none appear, please try again later.</small>
+                  )}
+                </div>
                 <div>
                   <label htmlFor="first_name">First name</label>
                   <input

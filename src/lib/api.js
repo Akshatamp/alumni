@@ -56,6 +56,10 @@ export const alumniApi = {
   // Announcements
   getAnnouncements: () => api.get("/alumni/announcements/")
 };
+export const institutionsApi = {
+  // Public list of active institutions for the registration form
+  list: () => api.get("/institutions/public/")
+};
 export const authApi = {
   login: (username, password) => api.post("/auth/login/", { email: username, password }),
   forgotPassword: (data) => api.post("/auth/forgot-password/", data),
