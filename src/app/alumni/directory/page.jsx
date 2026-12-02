@@ -56,7 +56,7 @@ export default function AlumniDirectoryPage() {
         /* @__PURE__ */ jsx("h2", { children: name }),
         /* @__PURE__ */ jsx("p", { className: "portal-card-meta", children: [profile.designation, profile.current_company].filter(Boolean).join(" at ") || "Alumni" }),
         location && /* @__PURE__ */ jsx("p", { className: "portal-card-meta", children: location }),
-        profile.student?.department && /* @__PURE__ */ jsx("p", { className: "portal-card-meta", children: profile.student.department }),
+        (profile.student?.department || profile.submitted_department) && /* @__PURE__ */ jsx("p", { className: "portal-card-meta", children: profile.student?.department || profile.submitted_department }),
         profile.industry && /* @__PURE__ */ jsx("p", { className: "portal-card-meta", children: profile.industry }),
         profile.bio && /* @__PURE__ */ jsx("p", { className: "portal-card-description", children: profile.bio }),
         profile.user?.email && /* @__PURE__ */ jsx("a", { className: "portal-text-link", href: `mailto:${profile.user.email}`, children: "Contact alumni" })

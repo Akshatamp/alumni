@@ -10,6 +10,7 @@ const initialForm = {
   submitted_student_id: '',
   department: '',
   program: '',
+  academic_year: '',
   applicant_photo: null,
   email: '',
   phone: '',
@@ -179,6 +180,19 @@ export default function Register() {
                     value={form.program}
                     onChange={event => updateField('program', event.target.value)}
                   />
+                </div>
+                <div>
+                  <label htmlFor="academic_year">Academic year</label>
+                  <input
+                    id="academic_year"
+                    maxLength={20}
+                    placeholder="2025-2026"
+                    value={form.academic_year}
+                    onChange={event => updateField('academic_year', event.target.value)}
+                  />
+                  <small className="text-gray-600">
+                    For example 2025-2026. Leave blank to use the year from your student record.
+                  </small>
                 </div>
                 <div>
                   <label htmlFor="email">Email</label>
